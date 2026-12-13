@@ -1,6 +1,6 @@
 ﻿import argparse
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -10,14 +10,13 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, f1_score
 from sklearn.pipeline import Pipeline
-from unicodedata import category
 
 from triage.data import DEFAULT_DATA_PATH, load_tickets, prepare_tickets, split_tickets
 
 DEFAULT_MODEL_PATH = Path("models/model.joblib")
 DEFAULT_METRICS_PATH = Path("models/metrics.json")
 
-def build_classifier(max_features: int = 20000, c: float = 2.0) -> Pipeline:
+def build_classifier(max_features: int = 20000, alpha: float = 0.5) -> Pipeline:
     return Pipeline(
         steps=[
             (
@@ -34,7 +33,7 @@ def build_classifier(max_features: int = 20000, c: float = 2.0) -> Pipeline:
                 LogisticRegression(
                     max_iter=1000,
                     class_weight="balanced",
-                    C=c,
+                    alpha=alpha,
                     random_state=42,
                 )
             )
@@ -63,15 +62,15 @@ def train_models(data_path: Path = DEFAULT_DATA_PATH, model_path: Path = DEFAULT
     df = prepare_tickets(raw_df)
     train_df, test_df = split_tickets(df)
 
-    category_model, category_metrics = _fit_and_evaluate(train_df["text"], train_df["queue"], test_df["text"], test_df["queue"], max_features = max_features)
-    urgency_model, urgency_metrics = _fit_and_evaluate(test_df["text"], test_df["priority"], test_df["text"], test_df["priority"], max_features = max_features)
+    category_model, category_metrics = _fit_and_evaluate(train_df["text"], train_df["queue"], test_df["text"], test_df["queue"], max_features=max_features)
+    urgency_model, urgency_metrics = _fit_and_evaluate(train_df["text"], train_df["priority"], test_df["text"], test_df["priority"], max_features=max_features)
 
     metadata = {
-        "trained_at_utc": datetime.now(timezone.utc).isoformat(),
+        "trained_at_utc": datetime.now(UTC).isoformat(),
         "data_path": str(data_path),
-        "n_total": int(len(df)),
-        "n_train": int(len(train_df)),
-        "n_test": int(len(test_df)),
+        "n_total": len(df),
+        "n_train": len(train_df),
+        "n_test": len(test_df),
         "categories": [str(c) for c in category_model.classes_],
         "urgencies": [str(u) for u in urgency_model.classes_],
         "category_distribution": _normalized_counts(train_df["queue"]),

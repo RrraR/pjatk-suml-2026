@@ -1,0 +1,161 @@
+{
+  "metadata": {
+    "trained_at_utc": "2026-12-13T14:17:19.813876+00:00",
+    "data_path": "data\\raw\\tickets_en.parquet",
+    "n_total": 28261,
+    "n_train": 22608,
+    "n_test": 5653,
+    "categories": [
+      "Billing and Payments",
+      "Customer Service",
+      "General Inquiry",
+      "Human Resources",
+      "IT Support",
+      "Product Support",
+      "Returns and Exchanges",
+      "Sales and Pre-Sales",
+      "Service Outages and Maintenance",
+      "Technical Support"
+    ],
+    "urgencies": [
+      "high",
+      "low",
+      "medium"
+    ],
+    "category_distribution": {
+      "Technical Support": 0.2883,
+      "Product Support": 0.1877,
+      "Customer Service": 0.1511,
+      "IT Support": 0.1179,
+      "Billing and Payments": 0.1025,
+      "Returns and Exchanges": 0.0496,
+      "Service Outages and Maintenance": 0.0391,
+      "Sales and Pre-Sales": 0.0298,
+      "Human Resources": 0.0196,
+      "General Inquiry": 0.0143
+    },
+    "urgency_distribution": {
+      "medium": 0.4072,
+      "high": 0.3885,
+      "low": 0.2043
+    }
+  },
+  "category": {
+    "accuracy": 0.6119,
+    "macro_f1": 0.6292,
+    "weighted_f1": 0.6121,
+    "report": {
+      "Billing and Payments": {
+        "precision": 0.8111298482293423,
+        "recall": 0.8307426597582038,
+        "f1-score": 0.8208191126279863,
+        "support": 579.0
+      },
+      "Customer Service": {
+        "precision": 0.5669099756690997,
+        "recall": 0.5456674473067916,
+        "f1-score": 0.5560859188544153,
+        "support": 854.0
+      },
+      "General Inquiry": {
+        "precision": 0.5913978494623656,
+        "recall": 0.6790123456790124,
+        "f1-score": 0.632183908045977,
+        "support": 81.0
+      },
+      "Human Resources": {
+        "precision": 0.7142857142857143,
+        "recall": 0.7657657657657657,
+        "f1-score": 0.7391304347826086,
+        "support": 111.0
+      },
+      "IT Support": {
+        "precision": 0.5024813895781638,
+        "recall": 0.6071964017991005,
+        "f1-score": 0.5498981670061099,
+        "support": 667.0
+      },
+      "Product Support": {
+        "precision": 0.6033934252386002,
+        "recall": 0.5362865221489161,
+        "f1-score": 0.5678642714570858,
+        "support": 1061.0
+      },
+      "Returns and Exchanges": {
+        "precision": 0.5364583333333334,
+        "recall": 0.7357142857142858,
+        "f1-score": 0.6204819277108434,
+        "support": 280.0
+      },
+      "Sales and Pre-Sales": {
+        "precision": 0.41818181818181815,
+        "recall": 0.6804733727810651,
+        "f1-score": 0.5180180180180181,
+        "support": 169.0
+      },
+      "Service Outages and Maintenance": {
+        "precision": 0.6028368794326241,
+        "recall": 0.7692307692307693,
+        "f1-score": 0.6759443339960238,
+        "support": 221.0
+      },
+      "Technical Support": {
+        "precision": 0.6788922155688623,
+        "recall": 0.556441717791411,
+        "f1-score": 0.6115981119352664,
+        "support": 1630.0
+      },
+      "accuracy": 0.6118874933663542,
+      "macro avg": {
+        "precision": 0.6025967448979924,
+        "recall": 0.6706531287975321,
+        "f1-score": 0.6292024204434334,
+        "support": 5653.0
+      },
+      "weighted avg": {
+        "precision": 0.6221532062273257,
+        "recall": 0.6118874933663542,
+        "f1-score": 0.6121097983737127,
+        "support": 5653.0
+      }
+    }
+  },
+  "urgency": {
+    "accuracy": 0.6821,
+    "macro_f1": 0.6766,
+    "weighted_f1": 0.683,
+    "report": {
+      "high": {
+        "precision": 0.7155919153031761,
+        "recall": 0.6971401781528364,
+        "f1-score": 0.7062455473759202,
+        "support": 2133.0
+      },
+      "low": {
+        "precision": 0.591642228739003,
+        "recall": 0.6987012987012987,
+        "f1-score": 0.6407304485907106,
+        "support": 1155.0
+      },
+      "medium": {
+        "precision": 0.7064676616915423,
+        "recall": 0.6604651162790698,
+        "f1-score": 0.6826923076923077,
+        "support": 2365.0
+      },
+      "accuracy": 0.6821156907836547,
+      "macro avg": {
+        "precision": 0.6712339352445738,
+        "recall": 0.6854355310444017,
+        "f1-score": 0.6765561012196462,
+        "support": 5653.0
+      },
+      "weighted avg": {
+        "precision": 0.6864497345543464,
+        "recall": 0.6821156907836547,
+        "f1-score": 0.6830059664545226,
+        "support": 5653.0
+      }
+    }
+  }
+}
