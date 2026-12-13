@@ -43,5 +43,4 @@ TEMPLATES: dict[str, str] = {
                                                                                                                                                                                                                                                                                                                  
                                                                                                                                                                                                                                                                                                                  
 def draft_reply(category: str) -> str:
-    """Return a safe template reply for the predicted queue."""
     return TEMPLATES.get(category.strip().lower(), TEMPLATES["general inquiry"])
