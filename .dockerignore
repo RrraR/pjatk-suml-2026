@@ -1,5 +1,6 @@
 .git
 .github
+.idea
 .venv
 venv
 __pycache__
@@ -9,8 +10,10 @@ __pycache__
 infra
 notebooks
 tests
-data/raw
+data
+logs
 .env
 .env.*
 README.md
 Makefile
+project_plan.md*

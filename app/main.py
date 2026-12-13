@@ -5,11 +5,11 @@ from pathlib import Path
 
 import streamlit as st
 
-# Ensure src/ is importable when running `streamlit run app/main.py` directly
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT_DIR / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
+for path in (SRC_DIR, ROOT_DIR):
+    if str(path) not in sys.path:
+        sys.path.insert(0, str(path))
 
 from app.config import APP_TITLE
 from triage.predict import predict_ticket

@@ -1,0 +1,6 @@
+streamlit>=1.39.0
+scikit-learn>=1.10.0,<1.11
+pandas>=2.2.0
+joblib>=1.4.0
+azure-data-tables>=12.5.0
+azure-identity>=1.19.0

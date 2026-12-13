@@ -1,0 +1,3 @@
+project_name = "tickettriage01" # Must be globally unique for ACR & Storage Account
+location     = "westeurope"
+environment  = "prod"

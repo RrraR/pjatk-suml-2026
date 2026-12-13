@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "trained_at_utc": "2026-12-13T14:17:19.813876+00:00",
+    "trained_at_utc": "2026-12-13T14:36:34.332273+00:00",
     "data_path": "data\\raw\\tickets_en.parquet",
     "n_total": 28261,
     "n_train": 22608,

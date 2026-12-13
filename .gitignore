@@ -13,8 +13,6 @@ data/raw/*
 !data/raw/.gitkeep
 *.csv
 !data/sample.csv
-models/*.joblib
-!models/.gitkeep
 logs/
 
 # Terraform
