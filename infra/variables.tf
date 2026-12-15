@@ -1,13 +1,13 @@
 variable "project_name" {
   description = "Base name for resources (lowercase alphanumeric)"
   type        = string
-  default     = "tickettriage"
+  default     = "tickettriages30137"
 }
 
 variable "location" {
   description = "Azure region"
   type        = string
-  default     = "westeurope"
+  default     = "polandcentral"
 }
 
 variable "environment" {

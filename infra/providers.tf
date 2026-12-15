@@ -8,13 +8,12 @@ terraform {
     }
   }
 
-  # TODO: Uncomment after bootstrapping remote state Storage Account
-  # backend "azurerm" {
-  #   resource_group_name  = "rg-suml-tfstate"
-  #   storage_account_name = "stsumltfstateXXXX"
-  #   container_name       = "tfstate"
-  #   key                  = "ticket-triage.tfstate"
-  # }
+  backend "azurerm" {
+  resource_group_name  = "rg-suml-tfstate"
+  storage_account_name = "stsumltfstates30137"
+  container_name       = "tfstate"
+  key                  = "ticket-triage.tfstate"
+  }
 }
 
 provider "azurerm" {

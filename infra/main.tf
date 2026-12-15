@@ -36,7 +36,7 @@ resource "azurerm_storage_account" "logs" {
 
 resource "azurerm_storage_table" "predictions" {
   name                 = "predictions"
-  storage_account_name = azurerm_storage_account.logs.name
+  storage_account_id = azurerm_storage_account.logs.id
 }
 
 resource "azurerm_user_assigned_identity" "app" {
@@ -103,6 +103,12 @@ resource "azurerm_container_app" "this" {
       percentage      = 100
     }
   }
+
+  lifecycle {
+      ignore_changes = [
+        template[0].container[0].image,
+      ]
+    }
 
   depends_on = [
     azurerm_role_assignment.acr_pull,
