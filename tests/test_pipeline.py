@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pytest
+
 from triage.data import load_tickets, prepare_tickets, split_tickets
 from triage.predict import predict_ticket
 from triage.train import train_models

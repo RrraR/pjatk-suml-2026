@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import pytest
+
 from triage.predict import predict_ticket
 from triage.replies import draft_reply
 from triage.train import train_models
