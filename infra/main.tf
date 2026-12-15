@@ -35,7 +35,7 @@ resource "azurerm_storage_account" "logs" {
 }
 
 resource "azurerm_storage_table" "predictions" {
-  name                 = "predictions"
+  name               = "predictions"
   storage_account_id = azurerm_storage_account.logs.id
 }
 
@@ -104,14 +104,14 @@ resource "azurerm_container_app" "this" {
     }
   }
 
-  lifecycle {
-      ignore_changes = [
-        template[0].container[0].image,
-      ]
-    }
-
   depends_on = [
     azurerm_role_assignment.acr_pull,
     azurerm_role_assignment.table_data_contributor,
   ]
+
+  lifecycle {
+    ignore_changes = [
+      template[0].container[0].image,
+    ]
+  }
 }
