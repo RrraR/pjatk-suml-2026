@@ -20,6 +20,13 @@ from app.config import (
     METRICS_PATH,
 )
 from triage.logging_store import load_predictions, log_prediction
+from triage.monitoring import (
+    compute_category_comparison,
+    compute_daily_counts,
+    compute_drift_status,
+    compute_summary,
+    compute_urgency_counts,
+)
 from triage.predict import predict_ticket
 from triage.replies import draft_reply
 
@@ -115,13 +122,54 @@ with triage_tab:
 
 
 with monitoring_tab:
-    recent = load_predictions(account_url=AZURE_STORAGE_ACCOUNT_URL, limit=50)
+    header_col, refresh_col = st.columns([5, 1])
+    header_col.subheader("Production Monitoring")
+    if refresh_col.button("Refresh", use_container_width=True):
+        st.rerun()
+
+    recent = load_predictions(account_url=AZURE_STORAGE_ACCOUNT_URL, limit=500)
     if not recent:
         st.info("No predictions logged yet. Analyze a ticket in the Triage tab to create logs.")
     else:
-        st.metric("Recent Logged Predictions", len(recent))
-        st.dataframe(recent, use_container_width=True)
-        st.caption("Drift indicators and volume charts will be added in Step 7.")
+        metrics = _load_metrics(str(METRICS_PATH)) or {}
+        baseline_dist = metrics.get("metadata", {}).get("category_distribution", {})
+        summary = compute_summary(recent)
+        drift = compute_drift_status(recent, baseline_dist)
+
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("Logged Predictions", summary["total"])
+        k2.metric("Avg Category Confidence", f"{summary['avg_confidence']:.1%}")
+        k3.metric("Low-Confidence Rate", f"{summary['low_confidence_rate']:.1%}")
+        k4.metric("Category Drift (TVD)", drift["status"], delta=f"TVD = {drift['tvd']:.3f}")
+
+        if not drift["enough_samples"]:
+            st.caption(
+                f"Drift check needs at least {drift['min_samples']} logged predictions "
+                f"(currently {drift['sample_count']})."
+            )
+        elif drift["status"] == "Drift detected":
+            st.warning(
+                "Live category mix has shifted noticeably from the training distribution. "
+                "Consider reviewing recent tickets or retraining."
+            )
+
+        left_col, right_col = st.columns(2)
+        with left_col:
+            st.markdown("**Category Share: Live vs. Training Baseline**")
+            cat_df = compute_category_comparison(recent, baseline_dist)
+            st.bar_chart(cat_df)
+        with right_col:
+            st.markdown("**Predictions by Urgency**")
+            urg_df = compute_urgency_counts(recent)
+            st.bar_chart(urg_df)
+
+        daily_df = compute_daily_counts(recent)
+        if not daily_df.empty:
+            st.markdown("**Predictions per Day (UTC)**")
+            st.bar_chart(daily_df)
+
+        st.markdown("**Recent Predictions**")
+        st.dataframe(recent[:50], use_container_width=True)
 
 
 with about_tab:
