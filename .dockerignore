@@ -16,4 +16,4 @@ logs
 .env.*
 README.md
 Makefile
-project_plan.md*
+docs

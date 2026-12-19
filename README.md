@@ -83,7 +83,7 @@ docker run --rm -p 127.0.0.1:8501:8501 ticket-triage:local
 
 ## Infrastructure
 
-- **Region:** Deployed in `polandcentral` (region permitted by the `Azure for Students`).
+- **Region:** Deployed in `polandcentral` (region permitted by `Azure for Students`).
 - **Remote state:** Stored in Azure Blob Storage (`rg-suml-tfstate` / `stsumltfstates30137` / `tfstate`), configured in `infra/providers.tf`.
 - **App resources (`infra/main.tf`):** Resource Group, Azure Container Registry (`Basic`), Log Analytics Workspace, Container App Environment, Storage Account + `predictions` Table, User-Assigned Managed Identity (`AcrPull` + `Storage Table Data Contributor`), and Container App (`0.5` vCPU, `1Gi` RAM, `0–1` replicas, HTTPS ingress on port `8501`).
 
