@@ -6,6 +6,10 @@ A containerized Streamlit app that classifies customer support tickets by **cate
 - **Pipeline:** https://github.com/RrraR/pjatk-suml-2026/actions/workflows/deploy.yml
 - **Author:** Tatiana Budnitskaya (s30137)
 
+## Screenshots
+![Monitoring Tab](docs/img.png)
+![Triage Tab](docs/img_1.png) 
+
 ## Stack
 
 | Component | Where |
